@@ -1,0 +1,104 @@
+<template>
+    <lightning-card title="Recipient Selection">
+
+        <div class="slds-p-horizontal_medium slds-p-top_small">
+
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading"></lightning-spinner>
+            </template>
+
+            <template if:true={errorMessage}>
+                <div class="slds-text-color_error slds-m-bottom_small">
+                    {errorMessage}
+                </div>
+            </template>
+
+            <lightning-datatable
+                key-field="reporterId"
+                data={rows}
+                columns={columns}
+                selected-rows={selectedReporterIds}
+                onrowselection={handleRowSelection}>
+            </lightning-datatable>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="footer slds-p-around_medium slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+
+            <!-- Left side -->
+            <div>
+                <lightning-button
+                    label="Cancel"
+                    variant="neutral"
+                    onclick={openCancelModal}>
+                </lightning-button>
+            </div>
+
+            <!-- Right side -->
+            <div>
+
+                <lightning-button
+                    label="Previous"
+                    variant="neutral"
+                    class="slds-m-right_small"
+                    onclick={handlePrevious}>
+                </lightning-button>
+
+                <lightning-button
+                    label="Next"
+                    variant="brand"
+                    onclick={handleNext}>
+                </lightning-button>
+
+            </div>
+
+        </div>
+
+    </lightning-card>
+
+    <!-- Cancel Modal -->
+    <template if:true={showCancelModal}>
+        <section
+            role="dialog"
+            tabindex="-1"
+            aria-modal="true"
+            aria-labelledby="modal-heading"
+            class="slds-modal slds-fade-in-open">
+
+            <div class="slds-modal__container">
+
+                <header class="slds-modal__header">
+                    <h2 id="modal-heading" class="slds-text-heading_medium">
+                        Confirm Cancel
+                    </h2>
+                </header>
+
+                <div class="slds-modal__content slds-p-around_medium">
+                    Are you sure you want to cancel, your entered information may be lost.
+                </div>
+
+                <footer class="slds-modal__footer">
+
+                    <lightning-button
+                        label="No"
+                        variant="neutral"
+                        class="slds-m-right_small"
+                        onclick={closeCancelModal}>
+                    </lightning-button>
+
+                    <lightning-button
+                        label="Yes, Cancel"
+                        variant="destructive"
+                        onclick={confirmCancel}>
+                    </lightning-button>
+
+                </footer>
+
+            </div>
+
+        </section>
+
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>
